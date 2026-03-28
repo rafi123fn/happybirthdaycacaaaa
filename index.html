@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For You ❤</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Poppins';
+  background: radial-gradient(circle,#ffd6e0,#fff);
+  transition:2s;
+}
+
+.dark{
+  background: radial-gradient(circle at top, #2a0a2f, #0d0d0d);
+  color:#f5e6ea;
+}
+
+#envelope{
+  position:fixed;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:220px;height:140px;
+  background:#ff8fab;
+  border-radius:10px;
+  cursor:pointer;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  z-index:10;
+  overflow:hidden;
+}
+
+#envelope::before{
+  content:'';
+  position:absolute;
+  top:0;
+  width:100%;
+  height:100%;
+  background:#ff6fa5;
+  clip-path:polygon(0 0, 100% 0, 50% 50%);
+  transition:0.6s;
+}
+
+#envelope.open::before{
+  transform:rotateX(180deg);
+  transform-origin:top;
+}
+
+.slide{
+  display:none;
+  min-height:100vh;
+  padding:20px;
+  opacity:0;
+  transform:scale(0.95);
+  transition:0.7s;
+}
+
+.active{
+  display:block;
+  opacity:1;
+  transform:scale(1);
+}
+
+.big{font-size:28px;font-weight:bold;}
+.title{font-size:24px;font-weight:600;}
+
+.hand{
+  font-family:'Dancing Script';
+  font-size:22px;
+  line-height:1.8;
+}
+
+.write{border-right:2px solid pink;}
+
+.couple-img{
+  width:100%;
+  max-width:300px;
+  display:block;
+  margin:30px auto;
+  opacity:0.85;
+}
+
+.nav{
+  display:flex;
+  justify-content:space-between;
+}
+
+button{
+  padding:10px;
+  background:#ff8fab;
+  color:white;
+  border:none;
+  border-radius:10px;
+}
+
+.heart{
+  position:fixed;
+  top:-10px;
+  color:#ff6fa5;
+  text-shadow:0 0 8px #ff6fa5, 0 0 15px #ff1493;
+  animation:fall 6s linear infinite;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh);opacity:0;}
+}
+
+#finalFade{
+  position:fixed;
+  top:0;left:0;
+  width:100%;
+  height:100%;
+  background:black;
+  opacity:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  font-size:28px;
+  transition:3s;
+  pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<div id="envelope">OPEN ❤</div>
+
+<div id="letter">
+
+<!-- SLIDE 1 -->
+<div class="slide active">
+<div class="big write" data-text="HAPPY BIRTHDAY CACAAA MY LOVE ❤❤"></div>
+<p class="write" data-text="Celebrate 15 years of life, laughter, and growth. On April 11, a new chapter begins—happy 15th birthday my love ❤❤"></p>
+<p class="write" data-text="love from : rafi ❤❤"></p>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide">
+<div class="big write" data-text="I Hope You Always Find Happiness In Every Step You Take ❤❤❤"></div>
+<img src="couple.png" class="couple-img">
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide">
+<div class="big write" data-text="Hidup Mulai Terasa Serius Yaaa??"></div>
+<p class="hand write" data-text="Halo Sayaaaanggg ❤❤, semoga kamu selalu bahagia dalam setiap langkahmu yaa. Hidup memang kadang terasa keras dan nggak selalu berjalan sesuai harapan, tapi aku harap kamu tetap kuat, tetap tersenyum, dan terus percaya kalau hal-hal baik akan datang di waktu yang tepat. Jangan lupa, kamu berharga dan selalu punya alasan untuk bahagiaaa ❤❤"></p>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide">
+<div class="title write" data-text="Best Gift"></div>
+<p class="hand write" data-text="Your presence is truly the best gift I could ask for. Being around you brings a kind of comfort and happiness that’s hard to put into words, like everything feels a little lighter and more meaningful. It’s not about anything fancy or perfect—just having you there already makes every moment feel special and complete ❤❤
+
+Dan kehadiranmu itu benar-benar berarti banget buat aku. Hal-hal sederhana terasa jadi lebih indah kalau ada kamu, tempat yang pernah kita kunjungi menjadi tempat favorit ku, dan setiap waktu yang kita lewati jadi punya makna tersendiri. Aku harap kamu selalu ada di dekatku, karena tanpa kamu, semuanya terasa kurang lengkap
+
+Thank you for being part of my life ❤❤"></p>
+</div>
+
+<!-- SLIDE 5 -->
+<div class="slide">
+<div class="title write" data-text="Thank You"></div>
+<p class="hand write" data-text="Terima kasih telah hadir sebagai pelita di setiap gelap yang sempat membuatku kehilangan arah. Di saat langkahku goyah dan dunia terasa terlalu bising untuk dipahami, kamu datang dengan diam yang menenangkan—seolah berkata bahwa aku tidak harus selalu kuat sendirian. Dukunganmu bukan hanya sekadar kata, melainkan hangat yang perlahan meresap, menguatkan retakan yang tak terlihat, dan mengajarkanku bahwa jatuh bukanlah akhir, selama ada tempat untuk kembali.
+
+Dan tempat itu adalah kamu—rumah yang tak dibangun dari dinding, melainkan dari ketulusan yang tak pernah meminta balasan. Di peluk kehadiranmu, aku belajar bahwa rapuh pun boleh, bahwa lelah tak selalu harus disembunyikan. Terima kasih telah menjadi alasan mengapa aku berani bangkit lagi, dan tetap percaya bahwa setelah jatuh, selalu ada cahaya yang menunggu untuk menyambutku pulang.
+
+Thank you for existing in my life ❤"></p>
+</div>
+
+<!-- SLIDE 6 -->
+<div class="slide">
+<div style="font-size:12px;opacity:0.6;">*You can show it to your parents hehe</div>
+<div class="title write" data-text="Kisah Cinta Kita Sementara Dan Meski Kita Tidak Selalu Bersama, Tapi Cinta Kita Akan Selalu Ada Selamanya"></div>
+<p class="hand write" data-text="Aku tidak bisa memilikimu, bukan karena perasaanku kurang, tetapi karena aku cukup mengerti arah hatimu. Ada bagian dari dirimu yang masih tertinggal di masa lalu, dan aku tak ingin menjadi alasan kamu melupakan sesuatu yang masih kamu perjuangkan. Mencintaimu dalam diam terasa lebih tulus, daripada memaksakanmu tinggal di tempat yang bukan tujuanmu.
+
+Maka aku memilih melepaskan, bukan karena menyerah, tapi karena aku ingin kamu pulang ke tempat yang benar-benar kamu inginkan. Jika bahagiamu ada di sana, di masa lalu yang masih kamu genggam, maka biarlah aku menjadi seseorang yang pernah singgah—cukup untuk menguatkan, lalu pergi tanpa menghalangi langkahmu kembali."></p>
+</div>
+
+<!-- SLIDE 7 -->
+<div class="slide">
+<div class="title write" data-text="Terima Kasih untuk Cinta yang Kau Titipkan"></div>
+<p class="hand write" data-text="Terima kasih untuk orang tua hebat yang telah menghadirkan sosok luar biasa di hidup saya, meskipun kita belum pernah saling bertemu. Dari cara dia bersikap, berbicara, dan memperlakukan orang lain, saya tahu ada kasih sayang besar dan didikan tulus yang membentuknya menjadi pribadi yang begitu berarti. Kehadirannya memberi warna yang tak pernah saya bayangkan sebelumnya, dan untuk itu, saya sungguh berterima kasih—karena melalui dirinya, saya belajar banyak hal tentang arti perhatian, ketulusan, dan kebahagiaan sederhana."></p>
+</div>
+
+<!-- SLIDE 8 -->
+<div class="slide">
+<div class="title write" data-text="Happy Birthday Sayangg. Thank You For All Your Love"></div>
+<p class="hand write" data-text="Aku memilih merelakanmu, bukan karena aku berhenti peduli, tapi karena aku tahu hatimu masih ingin pulang ke masa lalumu"></p>
+</div>
+
+<div class="nav">
+<button onclick="prevSlide()">⬅</button>
+<button onclick="nextSlide()">➡</button>
+</div>
+
+</div>
+
+<div id="finalFade">our story ends.... ❤</div>
+
+<audio id="music"></audio>
+
+<script>
+let music=document.getElementById("music");
+
+let jamrud=["jamrud.mp3"];
+let romantic=["perfect.mp3","sempurna.mp3"];
+let sad=["doa.mp3","lantas.mp3"];
+
+let currentList=jamrud;
+let index=0;
+let currentSong="";
+let currentMode="jamrud";
+
+function loadSong(){
+  let nextSong=currentList[index];
+  if(currentSong===nextSong) return;
+
+  currentSong=nextSong;
+  music.src=nextSong;
+
+  music.addEventListener("loadedmetadata",function setStart(){
+    if(currentMode==="jamrud"){
+      music.currentTime=13;
+    }else{
+      music.currentTime=0;
+    }
+    music.removeEventListener("loadedmetadata",setStart);
+  });
+
+  music.volume=0;
+  music.play();
+
+  let v=0;
+  let fade=setInterval(()=>{
+    v+=0.05;
+    if(v>=1){v=1;clearInterval(fade);}
+    music.volume=v;
+  },200);
+}
+
+music.addEventListener("ended",()=>{
+  index++;
+  if(index>=currentList.length) index=0;
+  loadSong();
+});
+
+function switchMusic(mode){
+  if(currentMode===mode) return;
+
+  currentMode=mode;
+
+  if(mode==="jamrud") currentList=jamrud;
+  if(mode==="romantic") currentList=romantic;
+  if(mode==="sad") currentList=sad;
+
+  index=0;
+  currentSong="";
+  loadSong();
+}
+
+let env=document.getElementById("envelope");
+let letter=document.getElementById("letter");
+
+env.onclick=()=>{
+  env.classList.add("open");
+  setTimeout(()=>{
+    env.style.display="none";
+    letter.style.display="block";
+    loadSong();
+    typing();
+  },600);
+}
+
+let slides=document.querySelectorAll(".slide");
+let i=0;
+
+function showSlide(x){
+  slides.forEach(s=>s.classList.remove("active"));
+  slides[x].classList.add("active");
+
+  if(x<=1){
+    switchMusic("jamrud");
+  }else if(x<=4){
+    switchMusic("romantic");
+  }else{
+    switchMusic("sad");
+    document.body.classList.add("dark");
+  }
+
+  if(x===7){
+    setTimeout(()=>{
+      document.getElementById("finalFade").style.opacity=1;
+    },4000);
+  }
+
+  typing();
+}
+
+function nextSlide(){if(i<slides.length-1){i++;showSlide(i);}}
+function prevSlide(){if(i>0){i--;showSlide(i);}}
+
+function typing(){
+  document.querySelectorAll(".active .write").forEach(el=>{
+    let text=el.dataset.text;
+    el.innerHTML="";
+    let n=0;
+    let inter=setInterval(()=>{
+      el.innerHTML+=text[n];
+      n++;
+      if(n>=text.length) clearInterval(inter);
+    },20);
+  });
+}
+
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+},400);
+</script>
+
+</body>
+</html>
